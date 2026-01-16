@@ -1,0 +1,570 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Finalizar Compra - Tienda Robloxiana</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary-color: #ff6b35;
+            --primary-dark: #e55a2b;
+            --secondary-color: #4ecdc4;
+            --accent-color: #ff6b6b;
+            --success-color: #1dd1a1;
+            --light-color: #f7f9fc;
+            --dark-color: #2d3436;
+            --gray-light: #dfe6e9;
+            --border-radius: 12px;
+            --box-shadow: 0 8px 30px rgba(0, 0, 0, 0.08);
+            --transition: all 0.3s ease;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', 'Segoe UI', 'Roboto', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #f5f7fa 0%, #e4edf5 100%);
+            color: var(--dark-color);
+            line-height: 1.6;
+            min-height: 100vh;
+        }
+        
+        header {
+            background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%);
+            color: white;
+            padding: 1.5rem 1rem;
+            text-align: center;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        header::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="100" height="100" opacity="0.1"><polygon points="50,10 70,30 90,30 90,50 70,50 50,70 30,50 10,50 10,30 30,30" fill="white"/></svg>');
+            background-size: 80px;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 15px;
+            margin-bottom: 10px;
+        }
+        
+        .logo i {
+            font-size: 2.5rem;
+            filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.2));
+        }
+        
+        .logo h1 {
+            font-size: 2.5rem;
+            font-weight: 800;
+            letter-spacing: -0.5px;
+            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+        }
+        
+        .container {
+            max-width: 1000px;
+            margin: 2rem auto;
+            padding: 0 1rem;
+            display: grid;
+            grid-template-columns: 1fr 400px;
+            gap: 2rem;
+        }
+        
+        .checkout-form {
+            background: white;
+            border-radius: var(--border-radius);
+            padding: 2rem;
+            box-shadow: var(--box-shadow);
+        }
+        
+        .order-summary {
+            background: white;
+            border-radius: var(--border-radius);
+            box-shadow: var(--box-shadow);
+            overflow: hidden;
+            height: fit-content;
+            position: sticky;
+            top: 2rem;
+        }
+        
+        .section-header {
+            padding: 1.5rem;
+            background: linear-gradient(to right, var(--primary-color), var(--secondary-color));
+            color: white;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .section-header h2 {
+            font-size: 1.5rem;
+            font-weight: 700;
+        }
+        
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+            color: var(--dark-color);
+        }
+        
+        .form-group input {
+            width: 100%;
+            padding: 0.9rem 1rem;
+            border: 1px solid #ced4da;
+            border-radius: 8px;
+            font-size: 1rem;
+            transition: var(--transition);
+        }
+        
+        .form-group input:focus {
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 3px rgba(255, 107, 53, 0.1);
+            outline: none;
+        }
+        
+        .order-items {
+            max-height: 300px;
+            overflow-y: auto;
+            padding: 1rem;
+        }
+        
+        .order-item {
+            display: flex;
+            align-items: center;
+            padding: 1rem;
+            border-bottom: 1px solid var(--gray-light);
+        }
+        
+        .order-item-image {
+            width: 50px;
+            height: 50px;
+            background: var(--light-color);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 1rem;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .order-item-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            position: absolute;
+            top: 0;
+            left: 0;
+        }
+        
+        .order-item-image .fallback {
+            position: relative;
+            z-index: 1;
+            font-size: 1.2rem;
+            color: var(--primary-color);
+        }
+        
+        .order-item-details {
+            flex-grow: 1;
+        }
+        
+        .order-item-title {
+            font-weight: 600;
+            margin-bottom: 0.25rem;
+        }
+        
+        .order-item-price {
+            color: var(--accent-color);
+            font-weight: 700;
+        }
+        
+        .order-item-quantity {
+            font-size: 0.9rem;
+            color: #6c757d;
+        }
+        
+        .order-total {
+            padding: 1.5rem;
+            background: var(--light-color);
+            display: flex;
+            justify-content: space-between;
+            font-weight: bold;
+            font-size: 1.3rem;
+            border-top: 2px solid var(--gray-light);
+        }
+        
+        .form-actions {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 2rem;
+            gap: 1rem;
+        }
+        
+        .btn {
+            padding: 0.9rem 1.8rem;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 1rem;
+            font-weight: 600;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            text-decoration: none;
+            text-align: center;
+        }
+        
+        .btn-primary {
+            background: var(--primary-color);
+            color: white;
+            flex: 1;
+        }
+        
+        .btn-primary:hover {
+            background: var(--primary-dark);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(255, 107, 53, 0.3);
+        }
+        
+        .btn-secondary {
+            background: #6c757d;
+            color: white;
+        }
+        
+        .btn-secondary:hover {
+            background: #5a6268;
+        }
+        
+        .empty-cart {
+            text-align: center;
+            padding: 3rem 2rem;
+            color: #6c757d;
+        }
+        
+        .empty-cart i {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            color: #adb5bd;
+        }
+        
+        .notification {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            padding: 1rem 1.5rem;
+            border-radius: 8px;
+            color: white;
+            z-index: 1000;
+            display: none;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            max-width: 350px;
+            animation: slideIn 0.3s ease;
+        }
+        
+        @keyframes slideIn {
+            from { transform: translateX(100%); opacity: 0; }
+            to { transform: translateX(0); opacity: 1; }
+        }
+        
+        .notification.success {
+            background: var(--success-color);
+        }
+        
+        .notification.error {
+            background: var(--accent-color);
+        }
+        
+        .notification.info {
+            background: var(--secondary-color);
+        }
+        
+        .notification i {
+            margin-right: 10px;
+        }
+        
+        @media (max-width: 768px) {
+            .container {
+                grid-template-columns: 1fr;
+            }
+            
+            .order-summary {
+                position: static;
+            }
+            
+            .form-actions {
+                flex-direction: column;
+            }
+            
+            .btn {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="logo">
+            <i class="fas fa-store"></i>
+            <h1>Tienda Robloxiana</h1>
+        </div>
+        <p class="tagline">Finaliza tu compra</p>
+    </header>
+    
+    <div class="container">
+        <div class="checkout-form">
+            <div class="section-header">
+                <i class="fas fa-user-circle"></i>
+                <h2>Información del Cliente</h2>
+            </div>
+            <form id="customer-data" style="margin-top: 1.5rem;">
+                <div class="form-group">
+                    <label for="customer-name">Nombre completo *</label>
+                    <input type="text" id="customer-name" name="name" required>
+                </div>
+                <div class="form-group">
+                    <label for="customer-email">Correo electrónico *</label>
+                    <input type="email" id="customer-email" name="email" required>
+                </div>
+                <div class="form-group">
+                    <label for="customer-phone">Teléfono *</label>
+                    <input type="tel" id="customer-phone" name="phone" required>
+                </div>
+                <div class="form-group">
+                    <label for="customer-address">Dirección de envío *</label>
+                    <input type="text" id="customer-address" name="address" required>
+                </div>
+                <div class="form-actions">
+                    <a href="index.html" class="btn btn-secondary">
+                        <i class="fas fa-arrow-left"></i> Volver a la Tienda
+                    </a>
+                    <button type="submit" class="btn btn-primary" id="confirm-btn">
+                        <i class="fas fa-check"></i> Confirmar Compra
+                    </button>
+                </div>
+            </form>
+        </div>
+        
+        <div class="order-summary">
+            <div class="section-header">
+                <i class="fas fa-shopping-cart"></i>
+                <h2>Resumen del Pedido</h2>
+            </div>
+            <div class="order-items" id="order-items">
+                <div class="empty-cart">
+                    <i class="fas fa-shopping-cart"></i>
+                    <h3>Tu carrito está vacío</h3>
+                    <p>Agrega productos desde la tienda</p>
+                </div>
+            </div>
+            <div class="order-total">
+                <span>Total:</span>
+                <span id="order-total">$0.00</span>
+            </div>
+        </div>
+    </div>
+    
+    <div class="notification" id="notification"></div>
+
+    <script>
+        let cart = [];
+        
+        try {
+            const cartData = localStorage.getItem('tiendaCart');
+            if (cartData) {
+                cart = JSON.parse(cartData);
+            }
+        } catch (error) {
+            console.error('Error cargando carrito:', error);
+            cart = [];
+        }
+        
+        const orderItemsContainer = document.getElementById('order-items');
+        const orderTotalElement = document.getElementById('order-total');
+        const customerDataForm = document.getElementById('customer-data');
+        const notification = document.getElementById('notification');
+        
+        function displayOrderSummary() {
+            orderItemsContainer.innerHTML = '';
+            
+            if (cart.length === 0) {
+                orderItemsContainer.innerHTML = `
+                    <div class="empty-cart">
+                        <i class="fas fa-shopping-cart"></i>
+                        <h3>Tu carrito está vacío</h3>
+                        <p>Agrega productos desde la tienda</p>
+                    </div>
+                `;
+                orderTotalElement.textContent = '$0.00';
+                return;
+            }
+            
+            let total = 0;
+            
+            cart.forEach(item => {
+                const itemTotal = item.price * item.quantity;
+                total += itemTotal;
+                
+                const orderItem = document.createElement('div');
+                orderItem.className = 'order-item';
+                
+                orderItem.innerHTML = `
+                    <div class="order-item-image">
+                        <img src="${item.image || ''}" alt="${item.name}" onerror="this.style.display='none'">
+                        <div class="fallback">${item.placeholder || '📦'}</div>
+                    </div>
+                    <div class="order-item-details">
+                        <div class="order-item-title">${item.name}</div>
+                        <div class="order-item-price">$${item.price.toFixed(2)} c/u</div>
+                        <div class="order-item-quantity">Cantidad: ${item.quantity}</div>
+                    </div>
+                `;
+                
+                orderItemsContainer.appendChild(orderItem);
+            });
+            
+            orderTotalElement.textContent = `$${total.toFixed(2)}`;
+        }
+        
+        function showNotification(message, type) {
+            const icon = type === 'success' ? 'fa-check-circle' : 
+                        type === 'error' ? 'fa-exclamation-circle' : 'fa-info-circle';
+            notification.innerHTML = `<i class="fas ${icon}"></i> ${message}`;
+            notification.className = `notification ${type}`;
+            notification.style.display = 'block';
+            
+            setTimeout(() => {
+                notification.style.display = 'none';
+            }, 4000);
+        }
+        
+        async function confirmPurchase(event) {
+            event.preventDefault();
+            
+            const customerData = {
+                name: document.getElementById('customer-name').value.trim(),
+                email: document.getElementById('customer-email').value.trim(),
+                phone: document.getElementById('customer-phone').value.trim(),
+                address: document.getElementById('customer-address').value.trim()
+            };
+            
+            if (!customerData.name || !customerData.email || !customerData.phone || !customerData.address) {
+                showNotification('Por favor, completa todos los campos requeridos', 'error');
+                return;
+            }
+            
+            if (cart.length === 0) {
+                showNotification('Tu carrito está vacío', 'error');
+                return;
+            }
+            
+            const total = cart.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+            
+            const purchaseData = {
+                customer: customerData,
+                items: cart,
+                total: total
+            };
+            
+            console.log('Enviando datos de compra:', purchaseData);
+            
+            try {
+                showNotification('Procesando compra...', 'info');
+                
+                const response = await fetch('create_compra.php', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify(purchaseData)
+                });
+                
+                const responseText = await response.text();
+                console.log('Respuesta del servidor (texto):', responseText);
+                
+                let data;
+                try {
+                    data = JSON.parse(responseText);
+                } catch (jsonError) {
+                    console.error('Error parseando JSON:', jsonError);
+                    console.error('Respuesta recibida:', responseText);
+                    throw new Error('El servidor devolvió una respuesta inválida. Verifica que la base de datos exista.');
+                }
+                
+                if (data.success) {
+                    const ticketData = {
+                        compra_id: data.data.compra_id || Date.now(),
+                        fecha: new Date().toLocaleString('es-ES'),
+                        customer: customerData,
+                        items: [...cart],
+                        total: total
+                    };
+                    
+                    localStorage.setItem('ticketData', JSON.stringify(ticketData));
+                    localStorage.removeItem('tiendaCart');
+                    
+                    showNotification(`¡Compra confirmada! ID: ${data.data.compra_id || 'TEMP-' + Date.now()}`, 'success');
+                    
+                    setTimeout(() => {
+                        window.location.href = 'ticket.html';
+                    }, 2000);
+                    
+                } else {
+                    throw new Error(data.message || 'Error al procesar la compra');
+                }
+                
+            } catch (error) {
+                console.error('Error completo en la compra:', error);
+                showNotification('Error: ' + error.message, 'error');
+                
+                if (confirm('¿Deseas ver detalles del error en consola? (Presiona F12)')) {
+                    console.error('Detalles del error:', error);
+                }
+            }
+        }
+        
+        async function init() {
+            displayOrderSummary();
+            
+            customerDataForm.addEventListener('submit', confirmPurchase);
+            
+            if (cart.length === 0) {
+                const submitBtn = customerDataForm.querySelector('button[type="submit"]');
+                submitBtn.disabled = true;
+                submitBtn.innerHTML = '<i class="fas fa-times"></i> Carrito Vacío';
+                
+                showNotification('Tu carrito está vacío. Redirigiendo a la tienda...', 'error');
+                setTimeout(() => {
+                    window.location.href = 'index.html';
+                }, 2000);
+            }
+            
+            document.getElementById('customer-name').value = 'Juan Pérez';
+            document.getElementById('customer-email').value = 'juan@ejemplo.com';
+            document.getElementById('customer-phone').value = '5551234567';
+            document.getElementById('customer-address').value = 'Calle Ejemplo 123';
+        }
+        
+        document.addEventListener('DOMContentLoaded', init);
+    </script>
+</body>
+</html>

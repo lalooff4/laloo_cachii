@@ -1,0 +1,522 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>¡Gracias por tu Compra! - Tienda Robloxiana</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary-color: #ff6b35;
+            --primary-dark: #e55a2b;
+            --secondary-color: #4ecdc4;
+            --accent-color: #ff6b6b;
+            --success-color: #1dd1a1;
+            --light-color: #f7f9fc;
+            --dark-color: #2d3436;
+            --border-radius: 12px;
+            --box-shadow: 0 8px 30px rgba(0, 0, 0, 0.08);
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', 'Segoe UI', sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #f5f7fa 0%, #e4edf5 100%);
+            color: var(--dark-color);
+            line-height: 1.6;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 800px;
+            width: 100%;
+            margin: 0 auto;
+        }
+        
+        .thank-you-card {
+            background: white;
+            border-radius: var(--border-radius);
+            box-shadow: var(--box-shadow);
+            overflow: hidden;
+            text-align: center;
+            padding: 3rem 2rem;
+            position: relative;
+        }
+        
+        .success-icon {
+            width: 100px;
+            height: 100px;
+            background: linear-gradient(135deg, var(--success-color), var(--secondary-color));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 2rem;
+            color: white;
+            font-size: 3rem;
+            animation: pulse 2s infinite;
+        }
+        
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+        
+        .confetti {
+            position: absolute;
+            width: 15px;
+            height: 15px;
+            background: var(--primary-color);
+            border-radius: 50%;
+            opacity: 0;
+            animation: confetti-fall 3s ease-in-out infinite;
+        }
+        
+        @keyframes confetti-fall {
+            0% { transform: translateY(-100px) rotate(0deg); opacity: 1; }
+            100% { transform: translateY(500px) rotate(360deg); opacity: 0; }
+        }
+        
+        h1 {
+            color: var(--primary-color);
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            font-weight: 800;
+        }
+        
+        .subtitle {
+            font-size: 1.2rem;
+            color: #666;
+            margin-bottom: 2rem;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        
+        .order-info {
+            background: var(--light-color);
+            border-radius: var(--border-radius);
+            padding: 1.5rem;
+            margin: 2rem 0;
+            text-align: left;
+        }
+        
+        .info-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+        
+        .info-item {
+            margin-bottom: 1rem;
+        }
+        
+        .info-label {
+            font-weight: 600;
+            color: #666;
+            font-size: 0.9rem;
+            margin-bottom: 0.25rem;
+        }
+        
+        .info-value {
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: var(--dark-color);
+        }
+        
+        .order-number {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: white;
+            padding: 0.8rem 1.5rem;
+            border-radius: 50px;
+            display: inline-block;
+            font-weight: 700;
+            font-size: 1.2rem;
+            margin: 1rem 0;
+            box-shadow: 0 4px 15px rgba(255, 107, 53, 0.3);
+        }
+        
+        .message {
+            background: #e8f5e9;
+            border-left: 4px solid var(--success-color);
+            padding: 1.5rem;
+            border-radius: 8px;
+            margin: 2rem 0;
+            text-align: left;
+        }
+        
+        .steps {
+            display: flex;
+            justify-content: space-around;
+            flex-wrap: wrap;
+            gap: 1rem;
+            margin: 2rem 0;
+        }
+        
+        .step {
+            flex: 1;
+            min-width: 150px;
+            padding: 1rem;
+            background: white;
+            border-radius: var(--border-radius);
+            border: 2px solid var(--light-color);
+            transition: all 0.3s ease;
+        }
+        
+        .step:hover {
+            border-color: var(--primary-color);
+            transform: translateY(-5px);
+        }
+        
+        .step-icon {
+            font-size: 2rem;
+            color: var(--primary-color);
+            margin-bottom: 0.5rem;
+        }
+        
+        .step-title {
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+        
+        .step-desc {
+            font-size: 0.9rem;
+            color: #666;
+        }
+        
+        .actions {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            margin-top: 2rem;
+            flex-wrap: wrap;
+        }
+        
+        .btn {
+            padding: 0.9rem 1.8rem;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 1rem;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            text-decoration: none;
+            text-align: center;
+        }
+        
+        .btn-primary {
+            background: var(--primary-color);
+            color: white;
+        }
+        
+        .btn-primary:hover {
+            background: var(--primary-dark);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(255, 107, 53, 0.3);
+        }
+        
+        .btn-secondary {
+            background: #6c757d;
+            color: white;
+        }
+        
+        .btn-secondary:hover {
+            background: #5a6268;
+        }
+        
+        .btn-success {
+            background: var(--success-color);
+            color: white;
+        }
+        
+        .btn-success:hover {
+            background: #17a689;
+        }
+        
+        .contact-info {
+            margin-top: 2rem;
+            padding-top: 2rem;
+            border-top: 1px solid var(--light-color);
+            color: #666;
+        }
+        
+        .contact-info a {
+            color: var(--primary-color);
+            text-decoration: none;
+        }
+        
+        .contact-info a:hover {
+            text-decoration: underline;
+        }
+        
+        @media (max-width: 768px) {
+            .thank-you-card {
+                padding: 2rem 1rem;
+            }
+            
+            h1 {
+                font-size: 2rem;
+            }
+            
+            .steps {
+                flex-direction: column;
+            }
+            
+            .actions {
+                flex-direction: column;
+            }
+            
+            .btn {
+                width: 100%;
+                justify-content: center;
+            }
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 15px;
+            margin-bottom: 2rem;
+        }
+        
+        .logo i {
+            font-size: 2.5rem;
+            color: var(--primary-color);
+        }
+        
+        .logo h2 {
+            font-size: 2rem;
+            font-weight: 800;
+            color: var(--primary-color);
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="logo">
+            <i class="fas fa-store"></i>
+            <h2>Tienda Robloxiana</h2>
+        </div>
+        
+        <div class="thank-you-card">
+            <div class="confetti" style="left: 10%; animation-delay: 0s; background: var(--primary-color);"></div>
+            <div class="confetti" style="left: 20%; animation-delay: 0.5s; background: var(--secondary-color);"></div>
+            <div class="confetti" style="left: 30%; animation-delay: 1s; background: var(--accent-color);"></div>
+            <div class="confetti" style="left: 70%; animation-delay: 1.5s; background: var(--success-color);"></div>
+            <div class="confetti" style="left: 80%; animation-delay: 2s; background: var(--primary-color);"></div>
+            <div class="confetti" style="left: 90%; animation-delay: 2.5s; background: var(--secondary-color);"></div>
+            
+            <div class="success-icon">
+                <i class="fas fa-check"></i>
+            </div>
+            
+            <h1>¡Gracias por tu Compra!</h1>
+            <p class="subtitle">Tu pedido ha sido procesado exitosamente. Te hemos enviado un correo de confirmación con todos los detalles.</p>
+            
+            <div class="order-number" id="order-number">
+                Cargando número de pedido...
+            </div>
+            
+            <div class="order-info">
+                <h3 style="margin-bottom: 1rem; color: var(--primary-color);">
+                    <i class="fas fa-info-circle"></i> Resumen de tu Pedido
+                </h3>
+                <div class="info-grid" id="order-summary">
+                    <!-- Los datos se cargarán aquí -->
+                </div>
+            </div>
+            
+            <div class="message">
+                <h4><i class="fas fa-shipping-fast"></i> Información de Envío</h4>
+                <p style="margin-top: 0.5rem;">Tu pedido será procesado en las próximas 24 horas. Recibirás una notificación cuando sea enviado. El tiempo de entrega estimado es de 3-5 días hábiles.</p>
+            </div>
+            
+            <div class="steps">
+                <div class="step">
+                    <div class="step-icon">
+                        <i class="fas fa-box"></i>
+                    </div>
+                    <div class="step-title">Paso 1</div>
+                    <div class="step-desc">Preparamos tu pedido con cuidado</div>
+                </div>
+                <div class="step">
+                    <div class="step-icon">
+                        <i class="fas fa-truck"></i>
+                    </div>
+                    <div class="step-title">Paso 2</div>
+                    <div class="step-desc">Empacamos y enviamos</div>
+                </div>
+                <div class="step">
+                    <div class="step-icon">
+                        <i class="fas fa-home"></i>
+                    </div>
+                    <div class="step-title">Paso 3</div>
+                    <div class="step-desc">¡Llega a tu domicilio!</div>
+                </div>
+            </div>
+            
+            <div class="actions">
+                <a href="index.html" class="btn btn-primary">
+                    <i class="fas fa-store"></i> Seguir Comprando
+                </a>
+                <a href="ticket.html" class="btn btn-success">
+                    <i class="fas fa-receipt"></i> Ver Ticket de Compra
+                </a>
+                <button onclick="window.print()" class="btn btn-secondary">
+                    <i class="fas fa-print"></i> Imprimir Confirmación
+                </button>
+            </div>
+            
+            <div class="contact-info">
+                <p><i class="fas fa-question-circle"></i> ¿Tienes preguntas sobre tu pedido? 
+                    <a href="mailto:soporte@tiendarobloxiana.com">soporte@tiendarobloxiana.com</a> | 
+                    Tel: <strong>55-1234-5678</strong>
+                </p>
+                <p style="margin-top: 0.5rem; font-size: 0.9rem;">
+                    <i class="fas fa-clock"></i> Horario de atención: Lunes a Viernes 9:00 AM - 6:00 PM
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function loadPurchaseData() {
+            try {
+                const ticketDataStr = localStorage.getItem('ticketData');
+                
+                if (!ticketDataStr) {
+                    throw new Error('No se encontraron datos de compra');
+                }
+                
+                const ticketData = JSON.parse(ticketDataStr);
+                
+                document.getElementById('order-number').textContent = 
+                    `Número de Pedido: ${ticketData.compra_id || 'TKT-' + Date.now()}`;
+                
+                const orderSummary = document.getElementById('order-summary');
+                
+                const summaryHTML = `
+                    <div class="info-item">
+                        <div class="info-label">Fecha de Compra</div>
+                        <div class="info-value">${ticketData.fecha || new Date().toLocaleDateString('es-ES')}</div>
+                    </div>
+                    <div class="info-item">
+                        <div class="info-label">Cliente</div>
+                        <div class="info-value">${ticketData.customer?.name || 'Cliente'}</div>
+                    </div>
+                    <div class="info-item">
+                        <div class="info-label">Total Pagado</div>
+                        <div class="info-value" style="color: var(--success-color); font-size: 1.3rem;">
+                            $${ticketData.total?.toFixed(2) || '0.00'}
+                        </div>
+                    </div>
+                    <div class="info-item">
+                        <div class="info-label">Productos</div>
+                        <div class="info-value">${ticketData.items?.length || 0} artículos</div>
+                    </div>
+                `;
+                
+                orderSummary.innerHTML = summaryHTML;
+                
+                createConfetti();
+                
+            } catch (error) {
+                console.error('Error cargando datos:', error);
+                
+                document.getElementById('order-number').textContent = 
+                    `Número de Pedido: TKT-${Math.floor(Math.random() * 9000) + 1000}`;
+                
+                document.getElementById('order-summary').innerHTML = `
+                    <div class="info-item">
+                        <div class="info-label">Fecha de Compra</div>
+                        <div class="info-value">${new Date().toLocaleDateString('es-ES')}</div>
+                    </div>
+                    <div class="info-item">
+                        <div class="info-label">Estado</div>
+                        <div class="info-value" style="color: var(--success-color);">
+                            <i class="fas fa-check-circle"></i> Confirmado
+                        </div>
+                    </div>
+                `;
+                
+                createConfetti();
+            }
+        }
+        
+        function createConfetti() {
+            const colors = ['#ff6b35', '#4ecdc4', '#ff6b6b', '#1dd1a1', '#2d3436'];
+            
+            for (let i = 0; i < 20; i++) {
+                const confetti = document.createElement('div');
+                confetti.className = 'confetti';
+                confetti.style.left = Math.random() * 100 + '%';
+                confetti.style.background = colors[Math.floor(Math.random() * colors.length)];
+                confetti.style.animationDelay = Math.random() * 3 + 's';
+                confetti.style.width = Math.random() * 15 + 10 + 'px';
+                confetti.style.height = confetti.style.width;
+                
+                document.querySelector('.thank-you-card').appendChild(confetti);
+            }
+        }
+        
+        function animateSuccess() {
+            const icon = document.querySelector('.success-icon');
+            icon.style.animation = 'pulse 2s infinite';
+            
+            setTimeout(() => {
+                icon.style.boxShadow = '0 0 30px rgba(29, 209, 161, 0.6)';
+                setTimeout(() => {
+                    icon.style.boxShadow = 'none';
+                }, 500);
+            }, 1000);
+        }
+        
+        document.addEventListener('DOMContentLoaded', function() {
+            setTimeout(() => {
+                loadPurchaseData();
+                animateSuccess();
+                
+                try {
+                    const audioContext = new (window.AudioContext || window.webkitAudioContext)();
+                    const oscillator = audioContext.createOscillator();
+                    const gainNode = audioContext.createGain();
+                    
+                    oscillator.connect(gainNode);
+                    gainNode.connect(audioContext.destination);
+                    
+                    oscillator.frequency.value = 523.25;
+                    oscillator.type = 'sine';
+                    
+                    gainNode.gain.setValueAtTime(0.3, audioContext.currentTime);
+                    gainNode.gain.exponentialRampToValueAtTime(0.01, audioContext.currentTime + 1);
+                    
+                    oscillator.start(audioContext.currentTime);
+                    oscillator.stop(audioContext.currentTime + 1);
+                } catch (e) {
+                    // Silenciar si hay error con el audio
+                }
+            }, 500);
+            
+            setTimeout(() => {
+                localStorage.removeItem('tiendaCart');
+            }, 3000);
+        });
+    </script>
+</body>
+</html>
